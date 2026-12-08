@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { motion, useReducedMotion, useScroll } from 'motion/react';
+import { PRODUCT_CATALOG } from '../../data/productsData';
 import { CONTAINER, TONE } from '../../lib/tone';
 import { Wordmark } from '../ui/Wordmark';
 
 export const NAV_ITEMS = [
   { label: 'Services', to: '/services' },
+  { label: 'Products', to: '/products' },
   { label: 'Success Stories', to: '/success-stories' },
   { label: 'About Us', to: '/about' },
   { label: 'Updates', to: '/updates' },
@@ -125,15 +127,13 @@ export const SiteHeader: React.FC = () => {
         >
           {NAV_ITEMS.map(item => {
             const lit = highlighted === item.to;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                onMouseEnter={() => setHovered(item.to)}
-                className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-sm transition-colors xl:px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
-                  lit ? 'text-white' : 'text-ink-soft hover:text-ink'
-                }`}
-              >
+            const hasChildren = item.to === '/products';
+            const linkClass = `relative whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors xl:px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
+              lit ? 'text-white' : 'text-ink-soft hover:text-ink'
+            }`;
+
+            const pillContent = (
+              <>
                 {lit && (
                   // One shared layoutId means the pill slides between items
                   // rather than blinking out and in.
@@ -154,11 +154,71 @@ export const SiteHeader: React.FC = () => {
                 {item.to === activeItem && !lit && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-3.5 bottom-1 h-0.5 rounded-full bg-brand-300 xl:inset-x-4"
+                    className="absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-brand-300 xl:inset-x-4"
                   />
                 )}
-                <span className="relative">{item.label}</span>
-              </NavLink>
+                <span className="relative inline-flex items-center gap-1">
+                  {item.label}
+                  {hasChildren && (
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 opacity-75 transition-transform duration-200 group-hover/products:rotate-180 group-focus-within/products:rotate-180"
+                    />
+                  )}
+                </span>
+              </>
+            );
+
+            if (!hasChildren) {
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onMouseEnter={() => setHovered(item.to)}
+                  className={linkClass}
+                >
+                  {pillContent}
+                </NavLink>
+              );
+            }
+
+            return (
+              <div
+                key={item.to}
+                className="group/products relative"
+                onMouseEnter={() => setHovered(item.to)}
+              >
+                <NavLink to={item.to} className={`${linkClass} inline-flex items-center`}>
+                  {pillContent}
+                </NavLink>
+
+                {/* Hover/focus flyout for ongoing additions under Products */}
+                <div className="pointer-events-none invisible absolute left-0 top-full pt-3 opacity-0 transition-all duration-150 group-hover/products:pointer-events-auto group-hover/products:visible group-hover/products:opacity-100 group-focus-within/products:pointer-events-auto group-focus-within/products:visible group-focus-within/products:opacity-100">
+                  <div className="w-72 rounded-2xl border border-line bg-white p-2 shadow-xl shadow-brand-900/10">
+                    {PRODUCT_CATALOG.map(product => (
+                      <Link
+                        key={product.id}
+                        to={`/products/${product.slug}`}
+                        className={`block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-brand-50 focus-visible:outline-none ${TONE.light.focusRing}`}
+                      >
+                        <span className="block text-sm font-semibold text-ink">
+                          {product.title}
+                        </span>
+                        <span className="mt-0.5 block text-xs text-ink-soft">
+                          Kamstrup ultrasonic · Dropwise partner
+                        </span>
+                      </Link>
+                    ))}
+                    <Link
+                      to="/products"
+                      className={`mt-1 flex items-center justify-between border-t border-line px-3.5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-brand-600 transition-colors hover:text-brand-700 focus-visible:outline-none ${TONE.light.focusRing}`}
+                    >
+                      All products
+                      <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
             );
           })}
         </nav>
@@ -218,20 +278,38 @@ export const SiteHeader: React.FC = () => {
         >
           <nav className={`${CONTAINER} flex flex-col`} aria-label="Mobile">
             {[...NAV_ITEMS, { label: 'Contact', to: '/contact' }].map((item, index) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `flex items-baseline gap-5 border-t border-line py-6 text-3xl font-semibold tracking-[-0.03em] transition-colors focus-visible:outline-none ${
-                    TONE.light.focusRing
-                  } ${isActive ? 'text-brand-600' : 'text-ink'}`
-                }
-              >
-                <span className="font-mono text-xs tabular-nums text-ink-mute">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                {item.label}
-              </NavLink>
+              <React.Fragment key={item.to}>
+                <NavLink
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `flex items-baseline gap-5 border-t border-line py-6 text-3xl font-semibold tracking-[-0.03em] transition-colors focus-visible:outline-none ${
+                      TONE.light.focusRing
+                    } ${isActive ? 'text-brand-600' : 'text-ink'}`
+                  }
+                >
+                  <span className="font-mono text-xs tabular-nums text-ink-mute">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {item.label}
+                </NavLink>
+                {item.to === '/products' &&
+                  PRODUCT_CATALOG.map((product, subIndex) => (
+                    <NavLink
+                      key={product.id}
+                      to={`/products/${product.slug}`}
+                      className={({ isActive }) =>
+                        `flex items-baseline gap-5 pb-5 pl-9 text-lg font-medium tracking-tight transition-colors focus-visible:outline-none ${
+                          TONE.light.focusRing
+                        } ${isActive ? 'text-brand-600' : 'text-ink-soft'}`
+                      }
+                    >
+                      <span className="font-mono text-xs tabular-nums text-ink-mute">
+                        {String(index + 1).padStart(2, '0')}.{subIndex + 1}
+                      </span>
+                      {product.title}
+                    </NavLink>
+                  ))}
+              </React.Fragment>
             ))}
           </nav>
         </div>

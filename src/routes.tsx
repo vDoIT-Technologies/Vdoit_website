@@ -9,6 +9,8 @@ import { UpdatesPage } from './pages/UpdatesPage';
 import { JobsPage } from './pages/JobsPage';
 import { ContactPage } from './pages/ContactPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
+import { ProductCatalogPage } from './pages/ProductCatalogPage';
+import { SmartWaterMetersPage } from './pages/SmartWaterMetersPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 /**
@@ -25,6 +27,8 @@ export const AppRoutes: React.FC = () => (
       <Route index element={<HomePage />} />
       <Route path="/services" element={<ServicesPage />} />
       <Route path="/services/:slug" element={<ServiceDetailPage />} />
+      <Route path="/products" element={<ProductCatalogPage />} />
+      <Route path="/products/smart-water-meters" element={<SmartWaterMetersPage />} />
       <Route path="/success-stories" element={<ProductsPage />} />
       {/* Paused. "Success Stories" now points at /success-stories; the case-study
           index and its detail pages come back with the next content pass,

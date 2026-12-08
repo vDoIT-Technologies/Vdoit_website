@@ -8,6 +8,13 @@ import {
   PRODUCTS,
   SERVICES,
 } from '../data/companyData';
+import {
+  DROPWISE_PARTNER,
+  KAMSTRUP_INFO,
+  PRODUCT_CATALOG,
+  SMART_WATER_FAQS,
+  WATER_METER_MODELS,
+} from '../data/productsData';
 import { OG_IMAGE, SITE_URL, canonicalFor, seoFor } from '../data/seo';
 
 /**
@@ -232,6 +239,7 @@ const generalFaqs = () => FAQS.filter(faq => !faq.serviceId);
 
 const PAGE_LABELS: Record<string, string> = {
   '/services': 'Services',
+  '/products': 'Products',
   '/success-stories': 'Success Stories',
   // '/work': 'Success Stories',
   '/about': 'About Us',
@@ -337,6 +345,47 @@ export const jsonLdFor = (path: string, buildDate: string): object | null => {
   //     itemListElement: caseStudyNodes(),
   //   });
   // }
+
+  if (path === '/products') {
+    graph.push({
+      '@type': 'ItemList',
+      name: 'VDOIT Products',
+      itemListElement: PRODUCT_CATALOG.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: `${SITE_URL}/products/${item.slug}`,
+        name: item.title,
+        description: item.summary,
+      })),
+    });
+  }
+
+  if (path === '/products/smart-water-meters') {
+    graph.push(
+      breadcrumbs([
+        { name: 'Products', path: '/products' },
+        { name: 'Smart Water Meters', path },
+      ]),
+      {
+        '@type': 'ItemList',
+        name: 'Kamstrup flowIQ® Smart Water Meters',
+        description: `Smart ultrasonic water metering deployed with Installation Partner ${DROPWISE_PARTNER.name} (${DROPWISE_PARTNER.certification}).`,
+        itemListElement: WATER_METER_MODELS.map((model, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'Product',
+            '@id': `${canonicalFor(path)}#${model.id}`,
+            name: `${KAMSTRUP_INFO.name} ${model.name}`,
+            description: model.summary,
+            brand: { '@type': 'Brand', name: KAMSTRUP_INFO.name },
+            category: 'Smart Ultrasonic Water Meter',
+          },
+        })),
+      },
+      faqNode(SMART_WATER_FAQS, path)
+    );
+  }
 
   if (path === '/success-stories') {
     graph.push({
