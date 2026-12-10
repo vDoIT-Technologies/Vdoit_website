@@ -26,6 +26,8 @@ const COLUMNS = [
     links: [
       { label: "Home", to: "/" },
       { label: "Services", to: "/services" },
+      { label: "Products", to: "/products" },
+      { label: "Smart Water Meters", to: "/products/smart-water-meters" },
       { label: "Success Stories", to: "/success-stories" },
       // Paused with the /work route — see SiteHeader.
       // { label: 'Success Stories', to: '/work' },

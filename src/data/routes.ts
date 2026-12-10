@@ -18,10 +18,12 @@ export interface SiteRoute {
 }
 
 import { SERVICES } from './companyData';
+import { PRODUCT_CATALOG } from './productsData';
 
 const STATIC_ROUTES: SiteRoute[] = [
   { path: '/', changefreq: 'weekly', priority: 1.0 },
   { path: '/services', changefreq: 'weekly', priority: 0.9 },
+  { path: '/products', changefreq: 'weekly', priority: 0.9 },
   { path: '/success-stories', changefreq: 'monthly', priority: 0.8 },
   // Paused with the /work route in `src/routes.tsx`. An unrouted path here
   // would prerender to a 404 body and still be advertised in the sitemap.
@@ -47,6 +49,12 @@ const SERVICE_ROUTES: SiteRoute[] = SERVICES.map(service => ({
   priority: 0.8,
 }));
 
+const PRODUCT_CATALOG_ROUTES: SiteRoute[] = PRODUCT_CATALOG.map(product => ({
+  path: `/products/${product.slug}`,
+  changefreq: 'monthly',
+  priority: 0.9,
+}));
+
 // Paused with /work/:slug. Restore this and its spread below, along with the
 // `ALL_ENGAGEMENTS` import, when the case studies come back.
 // const ENGAGEMENT_ROUTES: SiteRoute[] = ALL_ENGAGEMENTS.map(study => ({
@@ -58,6 +66,7 @@ const SERVICE_ROUTES: SiteRoute[] = SERVICES.map(service => ({
 export const ALL_ROUTES: SiteRoute[] = [
   ...STATIC_ROUTES,
   ...SERVICE_ROUTES,
+  ...PRODUCT_CATALOG_ROUTES,
   // ...ENGAGEMENT_ROUTES,
 ];
 

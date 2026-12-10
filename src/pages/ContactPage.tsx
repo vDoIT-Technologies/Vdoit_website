@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Check, Copy } from 'lucide-react';
 import { COMPANY_INFO, INDUSTRIES, SERVICES } from '../data/companyData';
 import type { InquiryFormData } from '../types';
@@ -56,8 +57,28 @@ const labelClasses = 'block text-xs font-medium uppercase tracking-[0.18em] text
 const fieldClasses =
   'w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-3 text-lg text-ink placeholder:text-ink-mute transition-colors focus:border-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 focus-visible:ring-offset-4 focus-visible:ring-offset-white';
 
+const PRODUCT_INQUIRY_OPTIONS = ['Smart Water Meters (Kamstrup & Dropwise)'];
+
 export const ContactPage: React.FC = () => {
-  const [form, setForm] = useState<InquiryFormData>(EMPTY_FORM);
+  const [searchParams] = useSearchParams();
+  const initialInterest = searchParams.get('interest') ?? '';
+  const matchedProductInterest =
+    initialInterest.toLowerCase().includes('water')
+      ? PRODUCT_INQUIRY_OPTIONS[0]
+      : '';
+
+  const [form, setForm] = useState<InquiryFormData>(() => ({
+    ...EMPTY_FORM,
+    serviceInterest: matchedProductInterest,
+  }));
+
+  useEffect(() => {
+    if (matchedProductInterest) {
+      setForm(current =>
+        current.serviceInterest ? current : { ...current, serviceInterest: matchedProductInterest }
+      );
+    }
+  }, [matchedProductInterest]);
   const [submitting, setSubmitting] = useState(false);
   const [ticket, setTicket] = useState<string | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
@@ -285,7 +306,12 @@ export const ContactPage: React.FC = () => {
                       onChange={update('serviceInterest')}
                       className={fieldClasses}
                     >
-                      <option value="">Select a service</option>
+                      <option value="">Select a service or product</option>
+                      {PRODUCT_INQUIRY_OPTIONS.map(option => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
                       {SERVICES.map(service => (
                         <option key={service.id} value={service.title}>
                           {service.title}

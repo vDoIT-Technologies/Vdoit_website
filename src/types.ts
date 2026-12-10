@@ -176,3 +176,60 @@ export interface AiApplication {
   iconName: string;
   useCases: string[];
 }
+
+/**
+ * A commercial product line offered under VDOIT's expanding Products menu.
+ * Distinct from `ProductItem`, which powers the `/success-stories` showcase.
+ */
+export interface ProductCatalogItem {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  badge: string;
+  tagline: string;
+  summary: string;
+  highlights: string[];
+  partnerLabel?: string;
+  manufacturerLabel?: string;
+  status: 'available' | 'upcoming';
+}
+
+export interface WaterMeterModel {
+  id: string;
+  name: string;
+  manufacturer: string;
+  certifications: string;
+  summary: string;
+  bestFor: string;
+  sizeAndFlow: string;
+  rangeOrAccuracy: string;
+  leakDetectionOrAlarms: string;
+  power: string;
+  dataProtocols: string;
+  highlightMetric: string;
+  highlightLabel: string;
+}
+
+export interface UltrasonicComparisonRow {
+  feature: string;
+  mechanical: string;
+  ultrasonic: string;
+}
+
+export interface TelemetryPreviewItem {
+  id: 'overview' | 'leak' | 'burst' | 'tamper';
+  eyebrow: string;
+  title: string;
+  description: string;
+  metricLabel: string;
+  metricValue: string;
+  statusTag: string;
+  sampleLog: string;
+}
+
+export interface DeploymentStep {
+  step: number;
+  title: string;
+  description: string;
+}

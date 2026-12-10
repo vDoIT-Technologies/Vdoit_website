@@ -34,3 +34,9 @@ export {
   PRODUCTS,
   SERVICES,
 } from './data/companyData';
+export {
+  DROPWISE_PARTNER,
+  KAMSTRUP_INFO,
+  PRODUCT_CATALOG,
+  WATER_METER_MODELS,
+} from './data/productsData';

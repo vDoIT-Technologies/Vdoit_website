@@ -38,6 +38,16 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description:
       'Generative AI, autonomous agents, computer vision, predictive ML, cloud modernization and custom software engineering — six practices, one delivery team.',
   },
+  '/products': {
+    title: 'Products — Connected Hardware & Smart Systems | VDOIT',
+    description:
+      'Explore VDOIT’s growing product lineup, starting with Kamstrup ultrasonic Smart Water Meters installed with Dropwise.',
+  },
+  '/products/smart-water-meters': {
+    title: 'Smart Water Meters — Kamstrup Ultrasonic & Dropwise | VDOIT',
+    description:
+      'Smart ultrasonic water metering (Kamstrup flowIQ® 2101, 2200, 3200, 4200) with Installation Partner Dropwise, FCRI calibration, and live leak analytics.',
+  },
   '/success-stories': {
     title: 'AI & Web3 Products We Have Shipped | VDOIT',
     description:

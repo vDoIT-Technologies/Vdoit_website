@@ -80,7 +80,20 @@ const sitemap = (siteUrl: string, routes: any[], lastmod: string) =>
  * canonical pages are. Kept factual, because the value is in being quotable.
  */
 const llms = (siteUrl: string, mod: any, lastmod: string) => {
-  const { COMPANY_INFO, SERVICES, CASE_STUDIES, MORE_ENGAGEMENTS, PRODUCTS, CREDENTIALS, OFFICES, JOB_OPENINGS } = mod;
+  const {
+    COMPANY_INFO,
+    SERVICES,
+    CASE_STUDIES,
+    MORE_ENGAGEMENTS,
+    PRODUCTS,
+    PRODUCT_CATALOG,
+    WATER_METER_MODELS,
+    DROPWISE_PARTNER,
+    KAMSTRUP_INFO,
+    CREDENTIALS,
+    OFFICES,
+    JOB_OPENINGS,
+  } = mod;
   const studies = [...CASE_STUDIES, ...MORE_ENGAGEMENTS];
 
   return [
@@ -122,6 +135,17 @@ const llms = (siteUrl: string, mod: any, lastmod: string) => {
       (s: any) => `- **${s.client} — ${s.project}** (${s.sector}). ${s.summary} Result: ${s.metric} ${s.metricLabel}.`
     ),
     '',
+    '## Commercial products',
+    '',
+    ...PRODUCT_CATALOG.map(
+      (p: any) => `- **${p.title}** (${p.category}). ${p.tagline} ${p.summary}`
+    ),
+    `- Ultrasonic OEM: ${KAMSTRUP_INFO.name} — ${KAMSTRUP_INFO.origin}`,
+    `- Installation Partner: ${DROPWISE_PARTNER.name} (${DROPWISE_PARTNER.certification}, ${DROPWISE_PARTNER.website})`,
+    ...WATER_METER_MODELS.map(
+      (m: any) => `- **${m.name}** (${m.manufacturer}, ${m.certifications}): ${m.bestFor} · ${m.sizeAndFlow} · ${m.power}`
+    ),
+    '',
     '## Products built and shipped',
     '',
     ...PRODUCTS.map((p: any) => `- **${p.name}** (${p.category}). ${p.tagline} ${p.description}`),
@@ -134,6 +158,8 @@ const llms = (siteUrl: string, mod: any, lastmod: string) => {
     '',
     `- [Home](${siteUrl}/): overview and current focus`,
     `- [Services](${siteUrl}/services): the six delivery practices`,
+    `- [Products](${siteUrl}/products): connected hardware and smart systems`,
+    `- [Smart Water Meters](${siteUrl}/products/smart-water-meters): Kamstrup flowIQ ultrasonic metering with Dropwise`,
     // The /work page is paused; /success-stories carries that label.
     `- [Success Stories](${siteUrl}/success-stories): products taken to market`,
     `- [About](${siteUrl}/about): founders, team, timeline, offices`,
