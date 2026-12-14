@@ -23,7 +23,7 @@ export const PRODUCT_CATALOG: ProductCatalogItem[] = [
     summary:
       'Powered by Kamstrup solid-state ultrasonic meter hardware and deployed end-to-end with Dropwise as our certified Installation Partner — giving homes, residential societies, commercial campuses, industries, and utilities live flow visibility and early leak detection.',
     highlights: [
-      'Kamstrup flowIQ® 2101, 2200, 3200 & 4200 ultrasonic meters (MID & IP68)',
+      'Kamstrup flowIQ® 2200, 3200 & 4200 ultrasonic meters (MID & IP68)',
       'Dropwise — Certified Installation Partner (ISO/EN standards & FCRI Certified)',
       'Live web & mobile analytics dashboard with leak, burst, dry, reverse-flow & tamper alarms',
       'No moving parts, start flow as low as 0.9 l/h, and up to 20 years of battery life',
@@ -113,22 +113,6 @@ export const ULTRASONIC_ADVANTAGES = {
 };
 
 export const WATER_METER_MODELS: WaterMeterModel[] = [
-  {
-    id: 'flowiq-2101',
-    name: 'flowIQ® 2101',
-    manufacturer: 'Kamstrup',
-    certifications: 'MID · IP68',
-    summary:
-      'Homes and residential metering. Ultrasonic, with no moving parts, leak, burst and tamper alarms, and up to 16 years of battery life.',
-    bestFor: 'Homes, apartments & residential sub-metering',
-    sizeAndFlow: 'G¾B / G1B · Q₃ 1.6 / 2.5 / 4.0 m³/h',
-    rangeOrAccuracy: '±2% accuracy · Low start flow of 2.0–3.2 l/h',
-    leakDetectionOrAlarms: 'Leak, burst, dry, reverse and tamper alarms',
-    power: 'Battery life up to 16 years',
-    dataProtocols: '868 MHz wireless M-Bus (C1, T1), drive-by or fixed network',
-    highlightMetric: '16 yrs',
-    highlightLabel: 'Battery life · Q₃ 1.6–4.0 m³/h',
-  },
   {
     id: 'flowiq-2200',
     name: 'flowIQ® 2200',
@@ -268,7 +252,7 @@ export const SMART_WATER_FAQS: FaqItem[] = [
   {
     question: 'Which Kamstrup flowIQ® models are available?',
     answer:
-      'We supply the full Kamstrup flowIQ® range — flowIQ® 2101 (homes and apartments, Q3 1.6–4.0 m³/h), flowIQ® 2200 (floor and tenant sub-metering with acoustic leak detection, DN20–DN25), flowIQ® 3200 (multi-unit residential, commercial & pump stations, DN32–DN100), and flowIQ® 4200 (bulk inlets, industrial & district mains, DN125–DN300).',
+      'We supply the Kamstrup flowIQ® range — flowIQ® 2200 (homes, floor and tenant sub-metering with acoustic leak detection, DN20–DN25, Q3 2.5–10 m³/h), flowIQ® 3200 (multi-unit residential, commercial & pump stations, DN32–DN100), and flowIQ® 4200 (bulk inlets, industrial & district mains, DN125–DN300).',
   },
   {
     question: 'How does the analytics dashboard detect leaks, bursts, and tampering?',

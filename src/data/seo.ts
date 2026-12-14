@@ -46,7 +46,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   '/products/smart-water-meters': {
     title: 'Smart Water Meters — Kamstrup Ultrasonic & Dropwise | VDOIT',
     description:
-      'Smart ultrasonic water metering (Kamstrup flowIQ® 2101, 2200, 3200, 4200) with Installation Partner Dropwise, FCRI calibration, and live leak analytics.',
+      'Smart ultrasonic water metering (Kamstrup flowIQ® 2200, 3200, 4200) with Installation Partner Dropwise, FCRI calibration, and live leak analytics.',
   },
   '/success-stories': {
     title: 'AI & Web3 Products We Have Shipped | VDOIT',
