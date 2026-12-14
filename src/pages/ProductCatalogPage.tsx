@@ -118,7 +118,7 @@ export const ProductCatalogPage: React.FC = () => (
                 </div>
               </div>
 
-              {/* Right-hand editorial preview card showing the 4 Kamstrup meter tiers */}
+              {/* Right-hand editorial preview card showing the Kamstrup meter tiers */}
               <div className="flex flex-col justify-between rounded-3xl border border-line bg-brand-50/70 p-8 md:p-10">
                 <div>
                   <div className="flex items-center justify-between gap-4">
@@ -135,22 +135,28 @@ export const ProductCatalogPage: React.FC = () => (
                     One ultrasonic meter range from single apartments to DN300 mains.
                   </p>
 
-                  <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                  <div className="mt-8 grid gap-3.5">
                     {WATER_METER_MODELS.map(model => (
                       <Link
                         key={model.id}
                         to={`/products/smart-water-meters#${model.id}`}
-                        className={`group rounded-2xl border border-brand-200/80 bg-white p-5 transition-colors hover:border-brand-500 focus-visible:outline-none ${light.focusRing}`}
+                        className={`group flex items-center justify-between gap-4 rounded-2xl border border-brand-200/80 bg-white p-5 transition-colors hover:border-brand-500 focus-visible:outline-none ${light.focusRing}`}
                       >
-                        <p className="text-xs font-medium uppercase tracking-[0.16em] text-brand-600">
-                          {model.manufacturer} · {model.certifications}
-                        </p>
-                        <p className="mt-2 text-lg font-semibold tracking-tight text-ink group-hover:text-brand-600">
-                          {model.name}
-                        </p>
-                        <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                          {model.highlightLabel}
-                        </p>
+                        <div>
+                          <p className="text-xs font-medium uppercase tracking-[0.16em] text-brand-600">
+                            {model.manufacturer} · {model.certifications}
+                          </p>
+                          <p className="mt-1.5 text-lg font-semibold tracking-tight text-ink group-hover:text-brand-600">
+                            {model.name}
+                          </p>
+                          <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                            {model.highlightLabel}
+                          </p>
+                        </div>
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 text-ink-mute transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-600"
+                        />
                       </Link>
                     ))}
                   </div>
